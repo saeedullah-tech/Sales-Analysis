@@ -1,6 +1,8 @@
 # Saudi Retail Sales & Operations DAshboard Power BI
 
-![Open Full Dashboard PFD](https://github.com/saeedullah-tech/Sales-Analysis/blob/bc7a434e1611238b9b3c33049bd3f4714ff54f55/Retail_Saudi_Analysis.pdf))
+## View Full Dashboard
+
+📄 [Open Full Dashboard PDF](https://github.com/saeedullah-tech/Sales-Analysis/blob/bc7a434e1611238b9b3c33049bd3f4714ff54f55/Retail_Saudi_Analysis.pdf)
 
 
 ## 📊 Project Overview
