@@ -1,220 +1,127 @@
-# Sales Analysis Dashboard | Power BI
+# Saudi Retail Sales & Operations DAshboard Power BI
 
 ![Images](https://github.com/saeedullah-tech/Sales-Analysis/blob/f0307394811b4a602e8057599ee3930cb65e4d5a/Sales%20Dashboard.png))
 
 
 ## 📊 Project Overview
 
-A regional sales performance dashboard built in Power BI to practice **time intelligence, geographic analysis, and comparative KPIs**. This project demonstrates skills in DAX measure creation, star schema modeling, and business-oriented dashboard design.
+This project analyzes retail sales and warehouse operations across five major Saudi Arabian cities: Riyadh, Jeddah, Dammam, Makkah, and Madinah.
 
-**Purpose:** Enable sales managers to compare regional performance, identify seasonal trends, and track year-over-year growth across states.
+The dashboard was developed using Power BI to transform retail transaction and inventory data into actionable business insights. It provides an overview of sales performance, profitability, product trends, customer ordering channels, delivery performance, and individual branch contributions.
 
----
+The analysis covers three sales channels:
 
-## 🎯 Business Questions Answered
+Mobile App
 
-This dashboard helps answer:
+Website
 
-1. **Which regions are growing vs. declining year-over-year?**
-2. **What are the sales trends by month for each region?**
-3. **Which states contribute most to regional revenue?**
-4. **How does current year performance compare to previous year?**
+Physical Stores
 
-### Key Decisions Supported
-- **Resource Reallocation:** Identify underperforming regions that need support or intervention
-- **Trend Analysis:** Spot seasonal patterns to optimize inventory and marketing timing
-- **Performance Benchmarking:** Compare state-level sales to understand geographic strengths
+Dashboard Preview
 
----
-
-## 🧮 Key DAX Measures
-
-### Year-over-Year Analysis
-```DAX
-CY Sales = SUM(Sales[Sales Amount])
-
-PY Sales = 
-CALCULATE(
-    [CY Sales],
-    SAMEPERIODLASTYEAR('Date'[Date])
-)
-
-YoY Growth % = 
-DIVIDE(
-    [CY Sales] - [PY Sales],
-    [PY Sales],
-    0
-)
-```
-
-**Why this approach:**
-- `SAMEPERIODLASTYEAR()` ensures accurate time comparisons even with incomplete years
-- `DIVIDE()` handles division-by-zero errors gracefully (returns 0 instead of error)
-- Calculated at measure level (not column) to maintain flexibility with filters
-
-### Profit Metrics
-```DAX
-CY Profit = SUM(Sales[Profit])
-
-PY Profit = 
-CALCULATE(
-    [CY Profit],
-    SAMEPERIODLASTYEAR('Date'[Date])
-)
-
-Profit Margin % = DIVIDE([CY Profit], [CY Sales], 0)
-```
-
----
-
-## 📐 Data Model Structure
-
-### Star Schema Design
-
-**Fact Table:**
-- `Sales` (Orders, Sales Amount, Profit, Quantity, Discount)
-
-**Dimension Tables:**
-- `Date` (Calendar table with Year, Quarter, Month hierarchy)
-- `Geography` (State, Region, Country)
-- `Product` (Category, Sub-Category, Product Name)
-- `Customer` (Customer ID, Segment)
-
-**Relationships:**
-- One-to-Many from Dimension → Fact tables
-- Date table marked as Date Table for time intelligence functions
-
-```
-          ┌──────────┐
-          │   Date   │
-          └────┬─────┘
-               │
-        ┌──────▼───────┐
-        │              │
-   ┌────▼────┐    ┌────▼────┐
-   │Geography│    │ Product │
-   └────┬────┘    └────┬────┘
-        │              │
-        └──────┬───────┘
-               │
-          ┌────▼─────┐
-          │  Sales   │
-          │ (Fact)   │
-          └──────────┘
-```
-
----
-
-## 📈 Dashboard Features
-
-### Regional Performance Cards
-- **Central Region:** $470.65K (Primary revenue driver)
-- **East Region:** $470.65K 
-- **South Region:** $71.36K (Potential concern - lowest performer)
-- **West Region:** $139.97K
-
-### Visualizations
-
-1. **Geographic Map:** State-level sales distribution for quick pattern recognition
-2. **Horizontal Bar Chart:** Sales by state ranked for easy comparison
-3. **Line Charts:** Monthly trends with PY comparison (sparklines show seasonality)
-4. **Performance Table:** Detailed metrics with YoY variance and profit margins
-
-### Interactivity
-- **Region filter:** Drill down into specific regions
-- **Cross-filtering:** Click states on map to filter all visuals
-- **Synchronized slicers:** Consistent filtering across pages (if multi-page)
-
----
-
-## 💡 Key Insights & Analysis
-
-### What This Dashboard Reveals:
-
-✅ **Central and East regions dominate revenue** (~66% of total sales)  
-⚠️ **South region significantly underperforms** (only $71K vs $470K in top regions)  
-📊 **Seasonal patterns visible** in monthly trend lines (Q4 spike likely holiday sales)  
-📈 **YoY growth varies by region** (East +21%, South -31% - critical variance)
+Page 1 – Sales & Business Performance
 
 
 
----
+This page provides an overview of business performance with interactive filters for months, cities, sales channels, and product categories.
 
-## 🛠️ Technical Skills Demonstrated
+Key KPIs:
 
-| Skill | Application in Project |
-|-------|----------------------|
-| **DAX Measures** | Time intelligence functions, CALCULATE, DIVIDE |
-| **Data Modeling** | Star schema, relationship management, calendar table |
-| **Visualizations** | Maps, bar charts, KPI cards, comparison tables |
-| **Design Principles** | Regional color coding, consistent formatting, clear hierarchy |
-| **Business Context** | KPIs tied to managerial decisions, variance analysis |
+Total Budget: 19,800
 
----
+Total Net Sales: 38,041
 
-## 🚀 How to Use This Project
+Total Profit: 11,383
 
-### Prerequisites
-- Power BI Desktop (latest version)
-- No external data connections required (embedded dataset)
+Total Stock: 26,606
 
-### Steps
-1. Clone this repository
-   ```bash
-   git clone https://github.com/yourusername/powerbi-sales-analysis.git
-   ```
+Average Delivery Time: 2 Days
 
-2. Open `Sales_Analysis.pbix` in Power BI Desktop
+Analysis includes:
 
-3. Explore the dashboard:
-   - Use the region cards to filter views
-   - Click states on the map to drill down
-   - Hover over trend lines to see monthly details
+Monthly sales and profit trends.
 
-4. View the data model:
-   - Go to **Model View** to see table relationships
-   - Check **Data View** to inspect source tables
-   - Review DAX measures in the **Fields** pane
+City-wise sales and profitability comparisons.
 
----
+Sales channel performance.
 
-## 📚 Dataset Information
+Product and category contribution.
 
-**Source:** Practice dataset (Superstore/similar retail sales data)  
-**Records:** ~10,000 orders  
-**Time Period:** 2022-2024  
-**Geography:** United States
+Monthly changes in customer ordering preferences.
 
-**Note:** This is a learning project using sample data. The insights are for demonstration purposes and not based on real business operations.
+Identification of top-performing products and cities.
 
----
+Page 2 – Branch-Level Performance Analysis
 
-## 🎓 What I Learned
 
-### Challenges Overcome:
-1. **Date Table Creation:** Built a proper calendar table with all necessary date hierarchies
-2. **Filter Context:** Understanding how CALCULATE modifies filter context for time intelligence
-3. **Performance:** Optimized measures to avoid row-by-row calculations (used aggregations)
-4. **Visual Design:** Balanced information density with readability
 
-### Areas for Improvement:
-- Add target/benchmark lines to show expected vs actual performance
-- Include profitability analysis (margin % by product category)
-- Create drill-through pages for deep-dive state analysis
-- Add dynamic titles that change based on filter selections
-- Implement conditional formatting to highlight variance thresholds
+This page provides a deeper view of individual branch performance across the five cities.
 
----
+Analysis includes:
 
-## 📁 Repository Structure
+Branch-wise gross profit comparison.
 
-```
-powerbi-sales-analysis/
-│
-├── Sales_Analysis.pbix          # Power BI report file
-├── dashboard-screenshot.png     # Dashboard preview image
-├── README.md                    # This file
-└── data/
-    └── sample-sales-data.csv    # (Optional) Source data if not embedded
-```
+Identification of high- and low-performing branches.
 
+Sales channel preferences by city.
+
+Branch-level delivery performance.
+
+Comparison of operational performance across locations.
+
+Key Business Observations
+
+Riyadh demonstrates strong overall sales and profit performance, although the leading city changes across individual months.
+
+Electronics and grocery repeatedly appear among the strongest product categories.
+
+Customer ordering preferences vary across cities, with some markets showing stronger mobile app usage and others relying more on physical stores or websites.
+
+Branch-level analysis reveals significant differences in profit contribution between locations.
+
+Air fryers, baby diapers, and dates are among the products worth investigating for their profit contribution.
+
+Delivery performance can be evaluated alongside sales channels to identify potential operational improvements.
+
+Tools & Technologies
+
+Power BI Desktop
+
+DAX
+
+Power Query
+
+Data Cleaning and Transformation
+
+Data Modeling
+
+KPI Development
+
+Data Visualization
+
+Business Intelligence
+
+Business Questions Addressed
+
+Which cities generate the highest sales and profit?
+
+How does monthly performance change throughout the year?
+
+Which product categories contribute most to profitability?
+
+Which sales channels are preferred in different cities?
+
+Which branches generate the highest profit?
+
+Where should management investigate potential operational improvements?
+
+How does delivery performance differ across sales channels?
+
+Project Objective
+
+The objective is to demonstrate how business intelligence and data analytics can support retail decision-making by connecting sales, profitability, inventory, customer ordering behavior, and branch operations in one interactive dashboard.
+
+Author
+
+Saeed Ullah
+Aspiring Data Analyst | Power BI | SQL | Excel | Python
